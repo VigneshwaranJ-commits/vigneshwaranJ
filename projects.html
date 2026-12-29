@@ -760,6 +760,131 @@
 
 
             <!-- ====================================================
+               PROJECT 03: SECURE HOME APPLICATION USING ARDUINO UNO
+               ==================================================== -->
+            <section class="project-detail-section reveal-section" aria-label="Secure Home Application Using Arduino UNO project">
+
+                <article class="project-detail-card" id="secure-home-arduino">
+
+                    <!-- Header row -->
+                    <div class="pdc-header">
+                        <div class="pdc-icon-wrap" aria-hidden="true">🏠</div>
+
+                        <div class="pdc-title-block">
+                            <p class="pdc-number">// project_03</p>
+                            <h2 class="pdc-title">Secure Home Application Using Arduino UNO</h2>
+                            <div class="pdc-tags">
+                                <span class="pdc-tag">Arduino UNO</span>
+                                <span class="pdc-tag">ESP32 Wi-Fi</span>
+                                <span class="pdc-tag">IoT Security</span>
+                                <span class="pdc-tag">Telegram Alerts</span>
+                                <span class="pdc-tag">PHP / MySQL</span>
+                                <span class="pdc-tag">IR Obstacle Sensor</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/VigneshwaranJ-commits/Home_Security_System.git"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="pdc-github-btn"
+                           id="secure-home-github-link"
+                           aria-label="View Secure Home Application Using Arduino UNO on GitHub">
+                            <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                            </svg>
+                            View on GitHub
+                        </a>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="pdc-body">
+                        <div class="pdc-desc-block">
+                            <h3>// overview</h3>
+                            <p class="pdc-desc">
+                                An IoT-based smart home security and remote monitoring system powered by Arduino UNO
+                                and ESP32 Wi-Fi connectivity. When armed, an IR obstacle sensor detects unauthorized
+                                movement and triggers an immediate local audible buzzer and LED alarm — operating
+                                independently even without internet access — while the ESP32 relays events over HTTPS
+                                to a PHP/MySQL web dashboard and sends instant Telegram Bot alerts to the homeowner.
+                            </p>
+                        </div>
+
+                        <div class="pdc-desc-block">
+                            <h3>// key_features</h3>
+                            <ul class="pdc-features">
+                                <li>Arduino UNO (ATmega328P) controller with IR obstacle detection &amp; local buzzer/LED alarm</li>
+                                <li>Standalone local alarm state machine (Disarmed, Armed, Intrusion) resilient to Wi-Fi drops</li>
+                                <li>ESP32 Wi-Fi bridge with outbound HTTPS event reporting &amp; command polling</li>
+                                <li>PHP &amp; MySQL web dashboard for live status monitoring, event history &amp; camera footage</li>
+                                <li>Remote ARM / DISARM control from authenticated web sessions</li>
+                                <li>Real-time Telegram Bot intrusion notifications with event timestamps</li>
+                                <li>Security-hardened design: hashed passwords, per-device key auth, prepared SQL &amp; CSRF protection</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </article>
+            </section>
+
+            <!-- ====================================================
+               PPT VIEWER — SECURE HOME APPLICATION USING ARDUINO UNO
+               ==================================================== -->
+            <section class="ppt-section reveal-section" aria-label="Secure Home Application Using Arduino UNO project presentation">
+
+                <div class="ppt-section-header">
+                    <h2><span>// </span>smart_home_security_system.pptx</h2>
+                    <div class="section-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="ppt-viewer-wrapper" id="smart-home-ppt-viewer-wrapper">
+
+                    <!-- Terminal title bar -->
+                    <div class="ppt-viewer-bar" aria-hidden="true">
+                        <span class="ppt-dot red"></span>
+                        <span class="ppt-dot amber"></span>
+                        <span class="ppt-dot green"></span>
+                        <span class="ppt-viewer-label">Smart_Home_Security_System.pptx — presentation viewer</span>
+                        <a href="ppts/Smart_Home_Security_System.pptx"
+                           download="Smart_Home_Security_System.pptx"
+                           class="ppt-download-link"
+                           aria-label="Download Smart Home Security System presentation">
+                            ↓ download.pptx
+                        </a>
+                    </div>
+
+                    <!-- 16:9 iframe (populated by JS) -->
+                    <div class="ppt-frame-container" id="smart-home-ppt-frame-container">
+                        <iframe
+                            id="smart-home-ppt-iframe"
+                            src="about:blank"
+                            allowfullscreen
+                            title="Secure Home Application Using Arduino UNO Presentation Viewer"
+                            aria-label="Slide viewer for Secure Home Application Using Arduino UNO">
+                        </iframe>
+                    </div>
+
+                    <!-- Fallback shown when running locally -->
+                    <div class="ppt-fallback" id="smart-home-ppt-fallback" role="region" aria-label="Smart Home Security System presentation download option">
+                        <div class="ppt-fallback-icon">📊</div>
+                        <p class="ppt-fallback-title">// presentation_viewer</p>
+                        <p class="ppt-fallback-note">
+                            The live slide viewer works when the portfolio is hosted online.<br />
+                            Download the full presentation using the button below.
+                        </p>
+                        <a href="ppts/Smart_Home_Security_System.pptx"
+                           download="Smart_Home_Security_System.pptx"
+                           class="btn btn-primary"
+                           id="smart-home-ppt-download-btn"
+                           aria-label="Download Smart Home Security System presentation">
+                            <span class="btn-prefix">$</span> download_presentation()
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ====================================================
                MORE PROJECTS — Coming Soon
                ==================================================== -->
             <section class="more-projects-section reveal-section" aria-label="More projects">
@@ -842,6 +967,24 @@
             if (isHosted) {
                 var base    = location.href.replace(/\/[^/]*$/, '/');
                 var pptPath = base + 'ppts/Linux%20Privilege%20Escalation%20Demonstration%20Platform.pptx';
+                var viewer  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
+                iframe.src  = viewer;
+            } else {
+                frameWrap.style.display = 'none';
+                fallback.style.display  = 'block';
+            }
+        })();
+
+        /* ─── PPT Viewer: Secure Home Application Using Arduino UNO ─ */
+        (function () {
+            var iframe      = document.getElementById('smart-home-ppt-iframe');
+            var fallback    = document.getElementById('smart-home-ppt-fallback');
+            var frameWrap   = document.getElementById('smart-home-ppt-frame-container');
+            var isHosted    = (location.protocol === 'http:' || location.protocol === 'https:');
+
+            if (isHosted) {
+                var base    = location.href.replace(/\/[^/]*$/, '/');
+                var pptPath = base + 'ppts/Smart_Home_Security_System.pptx';
                 var viewer  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
                 iframe.src  = viewer;
             } else {
