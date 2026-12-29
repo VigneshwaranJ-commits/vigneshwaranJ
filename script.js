@@ -460,12 +460,20 @@ onReady(() => {
      ============================================================ */
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon   = document.getElementById('theme-icon');
+  const themeMeta   = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeColor(isLight) {
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isLight ? '#f0f4f8' : '#0a0e14');
+    }
+  }
 
   // Persist user preference
   const savedTheme = localStorage.getItem('vj-theme');
   if (savedTheme === 'light') {
     document.body.classList.add('light-mode');
     if (themeIcon) themeIcon.textContent = '🌙';
+    syncThemeColor(true);
   }
 
   if (themeToggle) {
@@ -473,6 +481,7 @@ onReady(() => {
       const isLight = document.body.classList.toggle('light-mode');
       if (themeIcon) themeIcon.textContent = isLight ? '🌙' : '☀️';
       localStorage.setItem('vj-theme', isLight ? 'light' : 'dark');
+      syncThemeColor(isLight);
     });
   }
 
@@ -501,5 +510,16 @@ onReady(() => {
   if (prefersReducedMotion && bootScreen) {
     bootScreen.classList.add('hidden');
     startHeroAnimations();
+  }
+
+  /* ============================================================
+     13. PWA SERVICE WORKER REGISTRATION (Offline & App Support)
+     ============================================================ */
+  if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
   }
 });
