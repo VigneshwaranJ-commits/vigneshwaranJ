@@ -12,6 +12,20 @@
         content="Explore cybersecurity and development projects by Vigneshwaran J — including Secure Admin Panel, Linux Privilege Escalation, and more." />
     <meta name="author" content="Vigneshwaran J" />
 
+    <!-- Website Icons & PWA -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0a0e14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="VJ Portfolio" />
+    <meta name="msapplication-TileColor" content="#0a0e14" />
+    <meta name="msapplication-TileImage" content="images/icon-192.png" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -937,61 +951,35 @@
     <script src="script.js"></script>
 
     <script>
-        /* ─── PPT Viewer: Secure Admin Panel ────────────────────── */
-        (function () {
-            var iframe      = document.getElementById('ppt-iframe');
-            var fallback    = document.getElementById('ppt-fallback');
-            var frameWrap   = document.getElementById('ppt-frame-container');
-            var isHosted    = (location.protocol === 'http:' || location.protocol === 'https:');
+        /* ─── Helper: Load Google Docs PPT viewer online, download fallback offline/local ─ */
+        function initPptViewer(iframeId, fallbackId, frameWrapId, relativePptPath) {
+            var iframe    = document.getElementById(iframeId);
+            var fallback  = document.getElementById(fallbackId);
+            var frameWrap = document.getElementById(frameWrapId);
+            if (!iframe || !fallback || !frameWrap) return;
 
-            if (isHosted) {
-                /* Build absolute URL then pass to Google Docs viewer */
-                var base    = location.href.replace(/\/[^/]*$/, '/');
-                var pptPath = base + 'ppts/Secure%20admin%20panel.pptx';
-                var viewer  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
-                iframe.src  = viewer;
-            } else {
-                /* Local file:// — hide iframe, show friendly download */
-                frameWrap.style.display = 'none';
-                fallback.style.display  = 'block';
+            function syncViewer() {
+                var isHosted = (location.protocol === 'http:' || location.protocol === 'https:');
+                if (isHosted && navigator.onLine) {
+                    var base    = location.href.replace(/\/[^/]*$/, '/');
+                    var pptPath = base + relativePptPath;
+                    iframe.src  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
+                    frameWrap.style.display = 'block';
+                    fallback.style.display  = 'none';
+                } else {
+                    frameWrap.style.display = 'none';
+                    fallback.style.display  = 'block';
+                }
             }
-        })();
 
-        /* ─── PPT Viewer: Linux Privilege Escalation ─────────────── */
-        (function () {
-            var iframe      = document.getElementById('linux-privesc-ppt-iframe');
-            var fallback    = document.getElementById('linux-privesc-ppt-fallback');
-            var frameWrap   = document.getElementById('linux-privesc-ppt-frame-container');
-            var isHosted    = (location.protocol === 'http:' || location.protocol === 'https:');
+            syncViewer();
+            window.addEventListener('online', syncViewer);
+            window.addEventListener('offline', syncViewer);
+        }
 
-            if (isHosted) {
-                var base    = location.href.replace(/\/[^/]*$/, '/');
-                var pptPath = base + 'ppts/Linux%20Privilege%20Escalation%20Demonstration%20Platform.pptx';
-                var viewer  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
-                iframe.src  = viewer;
-            } else {
-                frameWrap.style.display = 'none';
-                fallback.style.display  = 'block';
-            }
-        })();
-
-        /* ─── PPT Viewer: Secure Home Application Using Arduino UNO ─ */
-        (function () {
-            var iframe      = document.getElementById('smart-home-ppt-iframe');
-            var fallback    = document.getElementById('smart-home-ppt-fallback');
-            var frameWrap   = document.getElementById('smart-home-ppt-frame-container');
-            var isHosted    = (location.protocol === 'http:' || location.protocol === 'https:');
-
-            if (isHosted) {
-                var base    = location.href.replace(/\/[^/]*$/, '/');
-                var pptPath = base + 'ppts/Smart_Home_Security_System.pptx';
-                var viewer  = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pptPath) + '&embedded=true';
-                iframe.src  = viewer;
-            } else {
-                frameWrap.style.display = 'none';
-                fallback.style.display  = 'block';
-            }
-        })();
+        initPptViewer('ppt-iframe', 'ppt-fallback', 'ppt-frame-container', 'ppts/Secure%20admin%20panel.pptx');
+        initPptViewer('linux-privesc-ppt-iframe', 'linux-privesc-ppt-fallback', 'linux-privesc-ppt-frame-container', 'ppts/Linux%20Privilege%20Escalation%20Demonstration%20Platform.pptx');
+        initPptViewer('smart-home-ppt-iframe', 'smart-home-ppt-fallback', 'smart-home-ppt-frame-container', 'ppts/Smart_Home_Security_System.pptx');
 
         /* ─── Scroll reveal (sections) ───────────────────────────── */
         (function () {
